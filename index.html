@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ramazon Muborak – qliber.uz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div class="noise"></div>
+<div class="bg-mesh"></div>
+
+<!-- Geometric ornaments -->
+<div class="geo geo-tl"></div>
+<div class="geo geo-tr"></div>
+<div class="geo geo-bl"></div>
+<div class="geo geo-br"></div>
+
+<!-- Hanging lanterns -->
+<div class="lanterns">
+  <div class="lant l1"><div class="rope"></div><div class="lamp">🏮</div></div>
+  <div class="lant l2"><div class="rope"></div><div class="lamp">🏮</div></div>
+  <div class="lant l3"><div class="rope"></div><div class="lamp">🏮</div></div>
+  <div class="lant l4"><div class="rope"></div><div class="lamp">🏮</div></div>
+</div>
+
+<main class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-line"></div>
+    <div class="header-content">
+      <span class="logo">qliber<span class="dot">.</span>uz</span>
+      <span class="year-badge">1446 • 2026</span>
+    </div>
+    <div class="header-line"></div>
+  </header>
+
+  <!-- Moon hero -->
+  <section class="moon-hero">
+    <div class="moon-rings">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+    <div class="moon-container">
+      <div class="moon-glow-outer"></div>
+      <div class="moon-glow-inner"></div>
+      <svg id="moonSvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonFill" cx="32%" cy="28%" r="72%">
+            <stop offset="0%"   stop-color="#fffce0"/>
+            <stop offset="18%"  stop-color="#fde84a"/>
+            <stop offset="55%"  stop-color="#e6a610"/>
+            <stop offset="100%" stop-color="#8c5500"/>
+          </radialGradient>
+          <radialGradient id="shadowFill" cx="35%" cy="30%" r="68%">
+            <stop offset="0%"   stop-color="#1a2d4e"/>
+            <stop offset="50%"  stop-color="#0d1c35"/>
+            <stop offset="100%" stop-color="#060e1e"/>
+          </radialGradient>
+          <radialGradient id="starFill" cx="25%" cy="25%" r="75%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="30%"  stop-color="#fff5b0"/>
+            <stop offset="70%"  stop-color="#ffd020"/>
+            <stop offset="100%" stop-color="#b87000"/>
+          </radialGradient>
+          <filter id="moonGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softShadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="rgba(0,0,0,0.5)"/>
+          </filter>
+        </defs>
+
+        <!-- Soft outer rim -->
+        <circle cx="150" cy="150" r="135" fill="none" stroke="rgba(230,166,16,.12)" stroke-width="28"/>
+        <circle cx="150" cy="150" r="122" fill="none" stroke="rgba(230,166,16,.06)" stroke-width="4"/>
+
+        <!-- Main moon -->
+        <circle cx="150" cy="150" r="118" fill="url(#moonFill)" filter="url(#moonGlow)"/>
+
+        <!-- Shadow overlay (crescent) -->
+        <circle cx="182" cy="135" r="110" fill="url(#shadowFill)"/>
+
+        <!-- Rim light on crescent edge -->
+        <circle cx="150" cy="150" r="118" fill="none"
+                stroke="rgba(255,210,60,.3)" stroke-width="2.5"/>
+
+        <!-- Surface texture -->
+        <ellipse cx="88"  cy="100" rx="24" ry="16" fill="rgba(0,0,0,.08)" transform="rotate(-28,88,100)"/>
+        <ellipse cx="100" cy="96"  rx="20" ry="13" fill="rgba(255,255,200,.14)" transform="rotate(-25,100,96)"/>
+        <circle  cx="76"  cy="180" r="9"   fill="rgba(0,0,0,.09)"/>
+        <circle  cx="60"  cy="135" r="5.5" fill="rgba(0,0,0,.07)"/>
+        <circle  cx="95"  cy="88"  r="6.5" fill="rgba(0,0,0,.06)"/>
+        <circle  cx="55"  cy="165" r="4"   fill="rgba(0,0,0,.05)"/>
+
+        <!-- 4-pointed star -->
+        <g id="starEl" transform="translate(183,112)" filter="url(#starGlow)">
+          <path d="M0,-30 L7,-7 L30,0 L7,7 L0,30 L-7,7 L-30,0 L-7,-7 Z"
+                fill="url(#starFill)"/>
+          <circle cx="0" cy="0" r="5.5" fill="white" opacity=".95"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Arabic calligraphy -->
+  <div class="arabic-wrap">
+    <div class="arabic-line"></div>
+    <h2 class="arabic-text">رَمَضَانُ مُبَارَكٌ</h2>
+    <div class="arabic-line"></div>
+  </div>
+
+  <!-- Main title -->
+  <div class="main-title">
+    <p class="pre-title">✦ &nbsp; muborak oy &nbsp; ✦</p>
+    <h1>Ramazon</h1>
+    <div class="title-ornament">
+      <span class="to-line"></span>
+      <span class="to-diamond"></span>
+      <span class="to-line"></span>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div class="message">
+    <p>
+      Assalamu alaykum, aziz foydalanuvchilar!<br>
+      <em>qliber.uz</em> jamoasi sizni va butun oilangizni<br>
+      <strong>Ramazon oyi</strong> bilan chin dildan tabriklaymiz.<br><br>
+      Bu muborak oyda <strong>ro'zalaringiz</strong> qabul,<br>
+      <strong>duolaringiz</strong> ijobat va <strong>ibodatlaringiz</strong><br>
+      savobli bo'lsin. 🤲
+    </p>
+  </div>
+
+  <!-- Feature grid -->
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><span>🕌</span></div>
+      <h3>Namoz</h3>
+      <p>Besh vaqt namozlaringiz qabul bo'lsin</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><span>📖</span></div>
+      <h3>Qur'on</h3>
+      <p>Har kuni tilovat qilishga muvaffaq bo'ling</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><span>🌙</span></div>
+      <h3>Ro'za</h3>
+      <p>Ro'zalaringiz sog'lom va qabul bo'lsin</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon-wrap"><span>🤲</span></div>
+      <h3>Saxovat</h3>
+      <p>Sadaqalaringiz ko'payib ketsin</p>
+    </div>
+  </div>
+
+  <!-- Dua banner -->
+  <div class="dua-banner">
+    <div class="dua-corner dc-tl"></div>
+    <div class="dua-corner dc-tr"></div>
+    <div class="dua-corner dc-bl"></div>
+    <div class="dua-corner dc-br"></div>
+    <p class="dua-arabic">اَللّٰهُمَّ بَلِّغْنَا رَمَضَانَ</p>
+    <p class="dua-trans">"Allohim, bizni Ramazonga yetkazgin"</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">qliber<span>.uz</span></div>
+      <div class="footer-divider"></div>
+      <p>© 2026 · Barcha huquqlar himoyalangan</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
